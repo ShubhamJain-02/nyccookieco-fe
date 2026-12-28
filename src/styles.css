@@ -1,0 +1,169 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Brand colours are oklch tokens; components consume semantic utilities only.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --font-sans: var(--font-sans-family);
+  --font-display: var(--font-display-family);
+  --font-handwritten: var(--font-handwritten-family);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-burgundy: var(--burgundy);
+  --color-cream: var(--cream);
+  --color-chocolate: var(--chocolate);
+  --color-butter: var(--butter);
+  --color-ink: var(--ink);
+}
+
+:root {
+  --radius: 0rem;
+  --font-display-family: "Instrument Serif", Georgia, serif;
+  --font-sans-family: "Space Grotesk", Arial, sans-serif;
+  --font-handwritten-family: "Caveat", cursive;
+
+  --burgundy: oklch(0.3862 0.1234 17.19);
+  --cream: oklch(0.945 0.0221 74.09);
+  --chocolate: oklch(0.2794 0.0435 39.82);
+  --butter: oklch(0.8531 0.1343 87.47);
+  --ink: oklch(0.1905 0.0089 59.08);
+
+  --background: var(--cream);
+  --foreground: var(--ink);
+  --card: var(--cream);
+  --card-foreground: var(--ink);
+  --popover: var(--cream);
+  --popover-foreground: var(--ink);
+  --primary: var(--burgundy);
+  --primary-foreground: var(--cream);
+  --secondary: var(--butter);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.91 0.025 72);
+  --muted-foreground: var(--chocolate);
+  --accent: var(--butter);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.5 0.19 25);
+  --destructive-foreground: var(--cream);
+  --border: var(--ink);
+  --input: var(--ink);
+  --ring: var(--burgundy);
+  --chart-1: var(--burgundy);
+  --chart-2: var(--butter);
+  --chart-3: var(--chocolate);
+  --chart-4: oklch(0.65 0.11 35);
+  --chart-5: oklch(0.72 0.08 70);
+  --sidebar: var(--cream);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--burgundy);
+  --sidebar-primary-foreground: var(--cream);
+  --sidebar-accent: var(--butter);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--ink);
+  --sidebar-ring: var(--burgundy);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: var(--ink);
+  --foreground: var(--cream);
+  --card: var(--chocolate);
+  --card-foreground: var(--cream);
+  --popover: var(--chocolate);
+  --popover-foreground: var(--cream);
+  --primary: var(--butter);
+  --primary-foreground: var(--ink);
+  --secondary: var(--burgundy);
+  --secondary-foreground: var(--cream);
+  --muted: var(--chocolate);
+  --muted-foreground: var(--cream);
+  --accent: var(--burgundy);
+  --accent-foreground: var(--cream);
+  --border: var(--cream);
+  --input: var(--cream);
+  --ring: var(--butter);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    min-width: 320px;
+    overflow-x: clip;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans-family);
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--butter);
+    color: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
